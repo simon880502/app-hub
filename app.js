@@ -1,74 +1,134 @@
-(() => {
-  const apps = window.APPS;
-  const $ = (s) => document.querySelector(s);
-  const KEY = 'hub.recent';
-  let cat = '全部';
-  const recent = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } };
+// 刻意用 ES5 寫法（var / function / appendChild），讓墨水屏閱讀器等舊版瀏覽器也能顯示。
+(function () {
+  var apps = window.APPS || [];
+  var ALL = '全部';
+  var KEY = 'hub.recent';
+  var cat = ALL;
 
-  const h = new Date().getHours();
-  $('#greet').textContent = (h < 5 ? '夜深了' : h < 12 ? '早安' : h < 18 ? '午安' : '晚安') + `，共 ${apps.length} 個 App`;
+  function $(s) { return document.querySelector(s); }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
 
-  const icon = (a) => {
-    const d = document.createElement('div');
-    d.className = 'ico';
-    d.style.background = a.color || 'transparent';
-    if (a.icon) { const i = new Image(); i.src = a.icon; i.alt = ''; i.loading = "lazy"; i.onerror = () => { i.remove(); d.textContent = a.emoji || a.name[0]; }; d.append(i); }
-    else d.textContent = a.emoji || a.name[0];
-    return d;
-  };
-
-  const track = (a) => {
-    const r = [a.id, ...recent().filter((x) => x !== a.id)].slice(0, 6);
-    localStorage.setItem(KEY, JSON.stringify(r));
-  };
-
-  const link = (a, cls) => {
-    const el = document.createElement('a');
-    el.href = a.url; el.className = cls || '';
-    el.rel = 'noopener';
-    el.addEventListener('click', () => track(a));
-    return el;
-  };
-
-  const cats = ['全部', ...new Set(apps.map((a) => a.cat))];
-  cats.forEach((c) => {
-    const b = document.createElement('button');
-    b.textContent = c;
-    b.onclick = () => { cat = c; render(); };
-    $('#cats').append(b);
-  });
-
-  function render() {
-    const q = $('#q').value.trim().toLowerCase();
-    [...$('#cats').children].forEach((b) => b.setAttribute('aria-pressed', b.textContent === cat));
-    const list = apps.filter((a) => (cat === '全部' || a.cat === cat) &&
-      (!q || (a.name + a.desc + a.cat).toLowerCase().includes(q)));
-    const grid = $('#grid'); grid.replaceChildren();
-    list.forEach((a) => {
-      const el = link(a, 'card');
-      const t = document.createElement('div');
-      t.innerHTML = '<b></b><small></small><span class="tag"></span>';
-      t.querySelector('b').textContent = a.name;
-      t.querySelector('small').textContent = a.desc;
-      t.querySelector('.tag').textContent = a.cat;
-      el.append(icon(a), t); grid.append(el);
-    });
-    $('#empty').hidden = list.length > 0;
-    $('#all-title').textContent = cat;
-
-    const r = recent().map((id) => apps.find((a) => a.id === id)).filter(Boolean);
-    $('#recent-wrap').hidden = !r.length || !!q;
-    const dock = $('#recent'); dock.replaceChildren();
-    r.forEach((a) => { const el = link(a); const s = document.createElement('span'); s.textContent = a.name; el.append(icon(a), s); dock.append(el); });
+  function recent() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
   }
 
-  $('#q').addEventListener('input', render);
-  addEventListener('pageshow', render);
+  function track(a) {
+    try {
+      var r = [a.id];
+      var old = recent();
+      for (var i = 0; i < old.length && r.length < 6; i++) if (old[i] !== a.id) r.push(old[i]);
+      localStorage.setItem(KEY, JSON.stringify(r));
+    } catch (e) {}
+  }
+
+  var h = new Date().getHours();
+  $('#greet').textContent = (h < 5 ? '夜深了' : h < 12 ? '早安' : h < 18 ? '午安' : '晚安') + '，共 ' + apps.length + ' 個 App';
+
+  function icon(a) {
+    var d = document.createElement('div');
+    d.className = 'ico';
+    d.style.background = a.color || 'transparent';
+    var fallback = a.emoji || a.name.charAt(0);
+    if (a.icon) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); d.textContent = fallback; };
+      img.src = a.icon;
+      d.appendChild(img);
+    } else {
+      d.textContent = fallback;
+    }
+    return d;
+  }
+
+  function link(a, cls) {
+    var el = document.createElement('a');
+    el.href = a.url;
+    if (cls) el.className = cls;
+    el.rel = 'noopener';
+    el.onclick = function () { track(a); };
+    return el;
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // 分類按鈕
+  var cats = [ALL];
+  for (var i = 0; i < apps.length; i++) if (cats.indexOf(apps[i].cat) < 0) cats.push(apps[i].cat);
+  var catBox = $('#cats');
+  for (var j = 0; j < cats.length; j++) {
+    (function (c) {
+      var b = el('button', '', c);
+      b.onclick = function () { cat = c; render(); };
+      catBox.appendChild(b);
+    })(cats[j]);
+  }
+
+  function render() {
+    var q = ($('#q').value || '').replace(/^\s+|\s+$/g, '').toLowerCase();
+    var btns = catBox.children;
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].textContent === cat ? 'true' : 'false');
+
+    var grid = $('#grid');
+    clear(grid);
+    var shown = 0;
+    for (var k = 0; k < apps.length; k++) {
+      var a = apps[k];
+      if (cat !== ALL && a.cat !== cat) continue;
+      if (q && (a.name + a.desc + a.cat).toLowerCase().indexOf(q) < 0) continue;
+      var card = link(a, 'card');
+      var t = el('div', 'txt');
+      t.appendChild(el('b', '', a.name));
+      t.appendChild(el('small', '', a.desc));
+      t.appendChild(el('span', 'tag', a.cat));
+      card.appendChild(icon(a));
+      card.appendChild(t);
+      grid.appendChild(card);
+      shown++;
+    }
+    $('#empty').hidden = shown > 0;
+    $('#all-title').textContent = cat;
+
+    var ids = recent();
+    var dock = $('#recent');
+    clear(dock);
+    var n = 0;
+    for (var r = 0; r < ids.length; r++) {
+      for (var m = 0; m < apps.length; m++) {
+        if (apps[m].id !== ids[r]) continue;
+        var d = link(apps[m]);
+        d.appendChild(icon(apps[m]));
+        d.appendChild(el('span', '', apps[m].name));
+        dock.appendChild(d);
+        n++;
+      }
+    }
+    $('#recent-wrap').hidden = !n || !!q;
+  }
+
+  $('#q').oninput = render;
+  window.addEventListener('pageshow', render);
   render();
 
-  let prompt;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); prompt = e; $('#install').hidden = false; });
-  $('#install').onclick = async () => { if (!prompt) return; prompt.prompt(); await prompt.userChoice; prompt = null; $('#install').hidden = true; };
+  var prompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    prompt = e;
+    $('#install').hidden = false;
+  });
+  $('#install').onclick = function () {
+    if (!prompt) return;
+    prompt.prompt();
+    prompt = null;
+    $('#install').hidden = true;
+  };
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator) {
+    try { navigator.serviceWorker.register('sw.js'); } catch (e) {}
+  }
 })();

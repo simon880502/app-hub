@@ -1,0 +1,22 @@
+{
+  "name": "我的 App 總站",
+  "short_name": "App 總站",
+  "description": "把所有個人 PWA 集中在一個入口",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1f2328",
+  "theme_color": "#1f2328",
+  "icons": [
+    { "src": "icons/hub-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/hub-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/hub-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/hub.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Trade Lab", "url": "https://daytrade-lab.pages.dev/" },
+    { "name": "追劇單字", "url": "https://series-vocab.pages.dev/" },
+    { "name": "機車停車地圖", "url": "https://simon880502.github.io/moto-parking-map_NTPC_TPC/" }
+  ]
+}

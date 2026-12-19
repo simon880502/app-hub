@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我的 App 總站</title>
+<meta name="description" content="把所有個人 PWA 集中在一個入口">
+<meta name="theme-color" content="#1f2328">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/hub.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/hub-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>我的 App 總站</h1>
+  <p class="sub" id="greet"></p>
+  <input id="q" type="search" placeholder="搜尋 App…" autocomplete="off">
+  <nav id="cats" aria-label="分類"></nav>
+</header>
+<main>
+  <section id="recent-wrap" hidden>
+    <h2>最近使用</h2>
+    <div id="recent" class="dock"></div>
+  </section>
+  <section>
+    <h2 id="all-title">全部</h2>
+    <div id="grid" class="grid"></div>
+    <p id="empty" hidden>找不到符合的 App</p>
+  </section>
+</main>
+<footer>
+  <button id="install" hidden>安裝總站到主畫面</button>
+  <p>每個 App 都可以各自「加到主畫面」；總站只是入口，資料仍各自存在原本的 App 裡。</p>
+</footer>
+<script src="apps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

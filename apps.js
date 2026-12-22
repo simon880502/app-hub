@@ -20,4 +20,6 @@ window.APPS = [
     url: 'https://bridge-pwa.daytrade-lab-cron.workers.dev/', desc: '合約橋牌四人連線（不攤夢家），四位數房號開桌，空位電腦補，可復盤' },
   { id: 'moto-parking', name: '雙北機車停車地圖', cat: '生活', icon: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/icons/icon-192.png', color: '#0f766e',
     url: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/', desc: '臺北市、新北市路邊機車停車格與停車場地圖' },
+  { id: 'book-digest', name: '書摘', cat: '閱讀', icon: 'https://book-digest-437.pages.dev/pwa-192x192.png', color: '#ffffff',
+    url: 'https://book-digest-437.pages.dev/', desc: '上傳 EPUB，用 Claude 產生章節摘要與核心概念，存成個人書櫃' },
 ];

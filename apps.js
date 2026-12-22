@@ -4,6 +4,8 @@ window.APPS = [
     url: 'https://daytrade-lab.pages.dev/', desc: 'BTC、黃金、那斯達克 100 日內策略課程、K 線回放、回測與交易日誌' },
   { id: 'tw-company', name: '小花花幫手', cat: '投資', icon: '', emoji: '🌸', color: '#f5d0e0',
     url: 'https://simon880502.github.io/tw-company-lookup/', desc: '台灣公司統編批次查詢，上市櫃附月營收、財報指標與多家比較' },
+  { id: 'snr-storyline', name: 'SNR Storyline 學習頁', cat: '投資', icon: '', emoji: '📈', color: '#e9eaec',
+    url: 'https://claude.ai/artifact/LzAH33K8oe6aW1yDUVSP1a', desc: '黃金 SNR + Storyline 交易法：互動圖解、四堂課、K 棒練習與測驗' },
   { id: 'series-vocab', name: '追劇單字', cat: '語言', icon: 'https://series-vocab.pages.dev/pwa-192x192.png', color: '#12181b',
     url: 'https://series-vocab.pages.dev/', desc: '跟著美劇，一集一集學英文單字，含間隔複習' },
   { id: 'hangul', name: '韓語從零開始', cat: '語言', icon: 'https://hangul-start.pages.dev/pwa-192x192.png', color: '#faf7f2',

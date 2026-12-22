@@ -14,6 +14,8 @@ window.APPS = [
     url: 'https://simon880502.github.io/mingli-academy/', desc: '命理課程、名詞解說與小測驗' },
   { id: 'gomoku', name: '五子棋特訓', cat: '遊戲', icon: 'https://simon880502.github.io/gomoku-trainer/icon-192.png', color: '#f6f1e7',
     url: 'https://simon880502.github.io/gomoku-trainer/', desc: '依自己的 PlayOK 棋譜找出弱點、針對性練習' },
+  { id: 'bridge', name: '橋牌連線', cat: '遊戲', icon: 'https://bridge-pwa.daytrade-lab-cron.workers.dev/icons/icon-192.png', color: '#0d3b2a',
+    url: 'https://bridge-pwa.daytrade-lab-cron.workers.dev/', desc: '合約橋牌四人連線（不攤夢家），四位數房號開桌，空位電腦補，可復盤' },
   { id: 'moto-parking', name: '雙北機車停車地圖', cat: '生活', icon: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/icons/icon-192.png', color: '#0f766e',
     url: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/', desc: '臺北市、新北市路邊機車停車格與停車場地圖' },
 ];

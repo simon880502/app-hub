@@ -24,4 +24,6 @@ window.APPS = [
     url: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/', desc: '臺北市、新北市路邊機車停車格與停車場地圖' },
   { id: 'book-digest', name: '書摘', cat: '閱讀', icon: 'https://book-digest-437.pages.dev/pwa-192x192.png', color: '#ffffff',
     url: 'https://book-digest-437.pages.dev/', desc: '上傳 EPUB，用 Claude 產生章節摘要與核心概念，存成個人書櫃' },
+  { id: 'daily-knowledge', name: '每日常識', cat: '閱讀', icon: 'https://simon880502.github.io/daily-knowledge/icons/icon-192.png', color: '#c2562d',
+    url: 'https://simon880502.github.io/daily-knowledge/', desc: '每天 6:00 更新：國旗、名言、冷知識、台灣在地、理財、節氣命理等 11 類，可回顧與收藏' },
 ];

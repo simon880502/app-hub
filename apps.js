@@ -16,6 +16,8 @@ window.APPS = [
     url: 'https://simon880502.github.io/mingli-academy/', desc: '命理課程、名詞解說與小測驗' },
   { id: 'gomoku', name: '五子棋特訓', cat: '遊戲', icon: 'https://simon880502.github.io/gomoku-trainer/icon-192.png', color: '#f6f1e7',
     url: 'https://simon880502.github.io/gomoku-trainer/', desc: '依自己的 PlayOK 棋譜找出弱點、針對性練習' },
+  { id: 'othello', name: '黑白棋特訓', cat: '遊戲', icon: 'https://simon880502.github.io/othello-trainer/icon-192.png', color: '#2f8a57',
+    url: 'https://simon880502.github.io/othello-trainer/', desc: '黑白棋策略課程、引擎驗證練習題、AI 對戰與教練提醒' },
   { id: 'bridge', name: 'Playing Card', cat: '遊戲', icon: 'https://playing-card.pages.dev/icons/icon-192.png', color: '#0d3b2a',
     url: 'https://playing-card.pages.dev/', desc: '撲克牌連線：橋牌（不攤夢家）、大老二（2–4 人桌），四位數房號開桌，電腦補位，可復盤' },
   { id: 'moto-parking', name: '雙北機車停車地圖', cat: '生活', icon: 'https://simon880502.github.io/moto-parking-map_NTPC_TPC/icons/icon-192.png', color: '#0f766e',
